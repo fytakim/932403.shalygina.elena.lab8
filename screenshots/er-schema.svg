@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="760" height="310" fill="#ffffff"/>
+
+  <!-- Таблица albums -->
+  <g transform="translate(40, 55)">
+    <rect width="240" height="114" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M0 8a8 8 0 0 1 8-8h224a8 8 0 0 1 8 8v30H0Z" fill="#2563eb"/>
+    <text x="120" y="24" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">albums</text>
+
+    <line x1="0" y1="38" x2="240" y2="38" stroke="#cbd5e1"/>
+    <text x="14" y="64" fill="#0f172a" font-size="13" font-weight="600">PK  id</text>
+    <text x="226" y="64" text-anchor="end" fill="#64748b" font-size="12">INTEGER</text>
+
+    <line x1="0" y1="76" x2="240" y2="76" stroke="#f1f5f9"/>
+    <text x="14" y="100" fill="#0f172a" font-size="13">UNQ name</text>
+    <text x="226" y="100" text-anchor="end" fill="#64748b" font-size="12">TEXT NOT NULL</text>
+  </g>
+
+  <!-- Связь 1 -> N -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="280" y1="112" x2="430" y2="112"/>
+    <!-- "1" со стороны albums -->
+    <line x1="292" y1="104" x2="292" y2="120"/>
+    <!-- "N" (воронья лапка) со стороны photos -->
+    <line x1="416" y1="112" x2="430" y2="103"/>
+    <line x1="416" y1="112" x2="430" y2="121"/>
+    <circle cx="410" cy="112" r="4" fill="#ffffff"/>
+  </g>
+  <text x="355" y="102" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">1 : N (SET NULL)</text>
+
+  <!-- Таблица photos -->
+  <g transform="translate(430, 30)">
+    <rect width="290" height="250" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M0 8a8 8 0 0 1 8-8h274a8 8 0 0 1 8 8v30H0Z" fill="#2563eb"/>
+    <text x="145" y="24" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">photos</text>
+
+    <line x1="0" y1="38" x2="290" y2="38" stroke="#cbd5e1"/>
+    <text x="14" y="64" fill="#0f172a" font-size="13" font-weight="600">PK  id</text>
+    <text x="276" y="64" text-anchor="end" fill="#64748b" font-size="12">INTEGER</text>
+
+    <line x1="0" y1="74" x2="290" y2="74" stroke="#f1f5f9"/>
+    <text x="14" y="98" fill="#0f172a" font-size="13" font-weight="600">FK  album_id</text>
+    <text x="276" y="98" text-anchor="end" fill="#64748b" font-size="12">INTEGER (nullable)</text>
+
+    <line x1="0" y1="110" x2="290" y2="110" stroke="#f1f5f9"/>
+    <text x="14" y="134" fill="#0f172a" font-size="13">filename</text>
+    <text x="276" y="134" text-anchor="end" fill="#64748b" font-size="12">TEXT NOT NULL</text>
+
+    <line x1="0" y1="146" x2="290" y2="146" stroke="#f1f5f9"/>
+    <text x="14" y="170" fill="#0f172a" font-size="13">caption</text>
+    <text x="276" y="170" text-anchor="end" fill="#64748b" font-size="12">TEXT</text>
+
+    <line x1="0" y1="182" x2="290" y2="182" stroke="#f1f5f9"/>
+    <text x="14" y="206" fill="#0f172a" font-size="13">tags</text>
+    <text x="276" y="206" text-anchor="end" fill="#64748b" font-size="12">TEXT</text>
+
+    <line x1="0" y1="218" x2="290" y2="218" stroke="#f1f5f9"/>
+    <text x="14" y="240" fill="#0f172a" font-size="13">created_at</text>
+    <text x="276" y="240" text-anchor="end" fill="#64748b" font-size="12">DATETIME</text>
+  </g>
+</svg>

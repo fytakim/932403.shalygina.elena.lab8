@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея фотографий — Вариант 11</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Галерея фотографий</h1>
+        <nav class="tabs" role="tablist" aria-label="Разделы галереи">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="photos">Фотографии</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="albums">Альбомы</button>
+        </nav>
+    </header>
+
+    <main>
+        <p id="status-msg" class="status" role="status" aria-live="polite"></p>
+
+        <!-- Вкладка: Фотографии -->
+        <section id="tab-photos" class="tab-panel">
+            <div class="controls">
+                <select id="filter-album" aria-label="Фильтр по альбому">
+                    <option value="">Все альбомы</option>
+                </select>
+                <input type="text" id="filter-tag" placeholder="Фильтр по тегу..." aria-label="Фильтр по тегу">
+                <select id="sort-order" aria-label="Сортировка по дате">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                </select>
+                <button type="button" id="add-photo-btn" class="primary">+ Добавить фото</button>
+            </div>
+
+            <div id="photos-grid" class="grid"></div>
+
+            <div class="pagination" aria-label="Пагинация">
+                <button type="button" id="prev-page">Назад</button>
+                <span id="page-info">Стр. 1 из 1</span>
+                <button type="button" id="next-page">Вперёд</button>
+            </div>
+        </section>
+
+        <!-- Вкладка: Альбомы -->
+        <section id="tab-albums" class="tab-panel hidden">
+            <form id="album-form" class="controls">
+                <input type="text" id="new-album-name" placeholder="Название нового альбома" required aria-label="Название нового альбома">
+                <button type="submit" class="primary">Создать альбом</button>
+            </form>
+            <ul id="albums-list" class="albums-list"></ul>
+        </section>
+    </main>
+
+    <!-- Модалка: просмотр фото -->
+    <dialog id="view-dialog" aria-labelledby="view-title">
+        <div class="modal-head">
+            <h2 id="view-title">Просмотр фото</h2>
+            <button type="button" id="close-view-btn" aria-label="Закрыть окно">&times;</button>
+        </div>
+        <div id="view-preview" class="preview-box large"></div>
+        <p id="view-caption" class="view-caption"></p>
+        <p id="view-meta" class="meta"></p>
+        <div class="modal-actions">
+            <button type="button" id="edit-from-view-btn">Редактировать</button>
+            <button type="button" id="delete-from-view-btn" class="danger">Удалить</button>
+        </div>
+    </dialog>
+
+    <!-- Модалка: добавление / редактирование фото -->
+    <dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+        <form id="photo-form">
+            <div class="modal-head">
+                <h2 id="photo-dialog-title">Добавить фото</h2>
+                <button type="button" id="close-form-btn" aria-label="Закрыть форму">&times;</button>
+            </div>
+
+            <label>
+                Загрузить файл изображения
+                <input type="file" id="photo-file" accept="image/*">
+            </label>
+
+            <label>
+                Или имя файла (filename)
+                <input type="text" id="photo-filename" placeholder="например, sunset.jpg">
+            </label>
+
+            <label>
+                Альбом
+                <select id="photo-album">
+                    <option value="">Без альбома</option>
+                </select>
+            </label>
+
+            <label>
+                Подпись
+                <input type="text" id="photo-caption" placeholder="Короткое описание">
+            </label>
+
+            <label>
+                Теги (через запятую)
+                <input type="text" id="photo-tags" placeholder="природа, лето, отпуск">
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" id="cancel-form-btn">Отмена</button>
+                <button type="submit" class="primary">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+</body>
+</html>

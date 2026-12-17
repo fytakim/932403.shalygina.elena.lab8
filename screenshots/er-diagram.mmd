@@ -1,0 +1,14 @@
+erDiagram
+    albums ||--o{ photos : "содержит"
+    albums {
+        INTEGER id PK
+        TEXT name UK
+    }
+    photos {
+        INTEGER id PK
+        INTEGER album_id FK
+        TEXT filename
+        TEXT caption
+        TEXT tags
+        DATETIME created_at
+    }
